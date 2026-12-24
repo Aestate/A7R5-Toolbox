@@ -400,7 +400,7 @@
   "HelpPage.HelpPage.8": "生成固件只处理电脑上的文件。确认后才会复制到存储卡，复制本身不会更新相机。\n首次准备会写入相机。请保留原厂备份。遇到黑屏或结果不明时，请先查看「恢复引导」，不要重试。",
   "HelpPage.HelpPage.9": "自定义固件可能导致数据丢失或机身无法启动。备用包不能恢复原厂签名，也无法保证黑屏时还能进入升级。",
   "HelpPage.HelpPage.10": "关于 A7R5 Toolbox",
-  "HelpPage.HelpPage.11": "Windows 版 0.9.13 体验版   ·   R5 Core 0.5.1\n本项目与 Sony 无隶属关系。原创部分采用 PolyForm Noncommercial 1.0.0。REA 等第三方组件保留各自声明，详见随附的 LICENSE 与 THIRD_PARTY.md。",
+  "HelpPage.HelpPage.11": "Windows 版 0.9.14 体验版   ·   R5 Core 0.5.1\n本项目与 Sony 无隶属关系。原创部分采用 PolyForm Noncommercial 1.0.0。REA 等第三方组件保留各自声明，详见随附的 LICENSE 与 THIRD_PARTY.md。",
   "HelpPage.VerifyPage.1": "校验固件",
   "HelpPage.VerifyPage.2": "可核对本版标准或自定义编号的 DAT。旧版请用原工作台核对。",
   "HelpPage.VerifyPage.3": "尚未选择文件",

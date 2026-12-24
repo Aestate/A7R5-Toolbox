@@ -1,4 +1,4 @@
-A7R5 Toolbox 0.9.13 本地候选版 · Windows x64
+A7R5 Toolbox 0.9.14 本地候选版 · Windows x64
 
 界面语言默认跟随系统。更多 → 语言 / Language，选择后下次启动生效。
 介面語言預設跟隨系統。更多 → 語言 / Language，選擇後下次啟動生效。

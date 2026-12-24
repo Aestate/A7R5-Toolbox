@@ -400,7 +400,7 @@
   "HelpPage.HelpPage.8": "產生韌體只處理電腦上的檔案。確認後才會複製到記憶卡，複製本身不會更新相機。\n首次準備會寫入相機。請保留原廠備份。遇到黑畫面或結果不明時，請先查看「恢復引導」，不要重試。",
   "HelpPage.HelpPage.9": "自訂韌體可能導致資料丟失或機身無法啟動。備用包不能恢復原廠簽名，也無法保證黑屏時還能進入升級。",
   "HelpPage.HelpPage.10": "關於 A7R5 Toolbox",
-  "HelpPage.HelpPage.11": "Windows 版 0.9.13 體驗版   ·   R5 Core 0.5.1\n本項目與 Sony 無隸屬關系。原創部分採用 PolyForm Noncommercial 1.0.0。REA 等第三方元件保留各自聲明，詳見隨附的 LICENSE 與 THIRD_PARTY.md。",
+  "HelpPage.HelpPage.11": "Windows 版 0.9.14 體驗版   ·   R5 Core 0.5.1\n本項目與 Sony 無隸屬關系。原創部分採用 PolyForm Noncommercial 1.0.0。REA 等第三方元件保留各自聲明，詳見隨附的 LICENSE 與 THIRD_PARTY.md。",
   "HelpPage.VerifyPage.1": "驗證韌體",
   "HelpPage.VerifyPage.2": "可核對本版標準或自訂編號的 DAT。舊版請用原工作台核對。",
   "HelpPage.VerifyPage.3": "尚未選擇檔案",

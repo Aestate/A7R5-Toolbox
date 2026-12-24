@@ -101,6 +101,27 @@ class ModelRecognition(unittest.TestCase):
             raise PermissionError()
         self.assertIs(backend.storage_product(nodes, unavailable), nodes)
 
+    def test_driver_assigned_label_requires_exact_usb_product(self):
+        for service in ("WinUSB", "USBSTOR"):
+            for desc, friendly in (("Sony A7R V", None), ("Sony A7R V", "Sony A7R V"),
+                                   ("Sony  A7R V", "Sony A7R V")):
+                with self.subTest(service=service, desc=desc, friendly=friendly):
+                    item = dict(self.item, service=service, desc=desc, friendly=friendly)
+                    seen = []
+                    result = backend.storage_product([item], lambda i: seen.append(i) or "ILCE-7RM5")
+                    self.assertEqual(seen, [item["instance"]])
+                    self.assertEqual(result, [dict(item, desc="ILCE-7RM5")])
+                    self.assertEqual((item["desc"], item["friendly"]), (desc, friendly))
+        for changed in (dict(desc="Sony A7R IV"), dict(desc="Sony A7R V Service"),
+                        dict(desc="ILCE-7M4"), dict(friendly="ILCE-7M4")):
+            item = dict(self.item, service="WinUSB", desc="Sony A7R V")
+            item.update(changed)
+            nodes = [item]
+            self.assertIs(backend.storage_product(nodes, self.fail), nodes)
+        for product in (None, "", "ILCE-7M4", "ILCE-7RM5C", "Sony A7R V"):
+            nodes = [dict(self.item, service="WinUSB", desc="Sony A7R V")]
+            self.assertIs(backend.storage_product(nodes, lambda _: product), nodes)
+
     def test_device_property_contract(self):
         import ctypes as c
         from unittest.mock import patch, Mock

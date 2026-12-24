@@ -7,7 +7,7 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("A7R5 Toolbox")]
 [assembly: AssemblyProduct("A7R5 Toolbox")]
-[assembly: AssemblyVersion("0.9.13.0")]
+[assembly: AssemblyVersion("0.9.14.0")]
 
 internal static class Launcher
 {

@@ -106,20 +106,36 @@ def generic_storage(label):
     }
 
 
+def driver_named(label):
+    """The PnP description wdi-simple assigns when binding our WinUSB driver.
+
+    wdi-simple's --name "Sony A7R V" replaces the Windows device description,
+    while the USB iProduct string remains ILCE-7RM5. The host must still verify
+    that product string before treating this as the A7 R V model.
+    """
+    return " ".join((label or "").split()).casefold() == "sony a7r v"
+
+
 def storage_product(nodes, lookup):
-    """Only repair a generic Windows label. Every other model follows the original path."""
+    """Only repair a generic Windows label or our driver-assigned label.
+
+    Every other model follows the original path. The repair is a local view
+    only; it never writes the registry/device or mutates the snapshot.
+    """
     if len(nodes) != 1:
         return nodes
     item = nodes[0]
     friendly = (item.get("friendly") or "").strip()
-    if not generic_storage(item.get("desc") or friendly):
+    desc = item.get("desc") or ""
+    if not (generic_storage(desc or friendly) or driver_named(desc) or driver_named(friendly)):
         return nodes
     instance = item.get("instance") or ""
     if (item.get("pid") != 0x0E0A or
             not re.fullmatch(r"USB\\VID_054C&PID_0E0A\\[a-zA-Z0-9_.&-]+", instance, re.I | re.ASCII) or
             (item.get("service") or "").upper() not in ("USBSTOR", "WINUSB")):
         return nodes
-    if friendly and friendly != "ILCE-7RM5" and not generic_storage(friendly):
+    if (friendly and friendly != "ILCE-7RM5" and not generic_storage(friendly)
+            and not driver_named(friendly)):
         return nodes
     try:
         product = lookup(instance)

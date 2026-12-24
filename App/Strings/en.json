@@ -400,7 +400,7 @@
   "HelpPage.HelpPage.8": "Generating firmware only uses files on your PC. Toolbox copies files to the card only after you confirm. Copying alone doesn’t update the camera.\nFirst setup writes to the camera. Keep the original backup. If the screen goes black or the result is unclear, open Recovery. Do not retry.",
   "HelpPage.HelpPage.9": "Custom firmware may cause data loss or prevent startup. Rescue cannot restore the original signature or guarantee access to the updater after a black screen.",
   "HelpPage.HelpPage.10": "About A7R5 Toolbox",
-  "HelpPage.HelpPage.11": "Windows 0.9.13 preview · R5 Core 0.5.1\nIndependent project, unaffiliated with Sony. Original work uses PolyForm Noncommercial 1.0.0. See LICENSE and THIRD_PARTY.md for REA and other notices.",
+  "HelpPage.HelpPage.11": "Windows 0.9.14 preview · R5 Core 0.5.1\nIndependent project, unaffiliated with Sony. Original work uses PolyForm Noncommercial 1.0.0. See LICENSE and THIRD_PARTY.md for REA and other notices.",
   "HelpPage.VerifyPage.1": "Verify firmware",
   "HelpPage.VerifyPage.2": "Verify standard or custom versions from this release. Use the original Toolbox for older files.",
   "HelpPage.VerifyPage.3": "No file selected",

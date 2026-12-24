@@ -14,7 +14,7 @@
     <ApplicationIcon>Assets/A7R5.ico</ApplicationIcon>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.9.13</Version>
+    <Version>0.9.14</Version>
     <RootNamespace>A7R5Toolbox</RootNamespace>
     <Product>A7R5 Toolbox</Product>
     <AssemblyTitle>A7R5 Toolbox</AssemblyTitle>

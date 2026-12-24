@@ -4,32 +4,32 @@
   <p><strong>Sony A7R V 的 Windows 工作台 · 首次准备、固件生成、24 槽滤镜与自定义快门声</strong><br />
   Set up your Sony A7R V, build firmware, arrange 24 filter slots and edit shutter sounds.</p>
   <p>
-    <a href="https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.13"><img src="docs/toolbox.svg" alt="Toolbox v0.9.13 试用版" /></a>
+    <a href="https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.14"><img src="docs/toolbox.svg" alt="Toolbox v0.9.14 试用版" /></a>
     <img src="docs/windows.svg" alt="Windows 10 / 11 x64" />
     <img src="docs/ui.svg" alt="WinUI 3" />
     <a href="LICENSE"><img src="docs/license.svg" alt="PolyForm Noncommercial 1.0.0" /></a>
   </p>
-  <p><a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.13/A7R5-Toolbox-0.9.13-Windows-x64-Portable.zip"><strong>下载 Windows 便携版 · Download ZIP</strong></a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.13/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases">历史版本</a></p>
+  <p><a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.14/A7R5-Toolbox-0.9.14-Windows-x64-Portable.zip"><strong>下载 Windows 便携版 · Download ZIP</strong></a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.14/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases">历史版本</a></p>
   <p><a href="#start">快速上手</a>　·　<a href="docs/guide.md">使用指南</a>　·　<a href="#notes">研究笔记</a>　·　<a href="#credits">致谢</a>　·　<a href="#english">English</a></p>
 </div>
 
-## 0.9.13 试用版更新
+## 0.9.14 试用版更新
 
-**0.9.13 在「准备存储卡」页面加了一条简单的读卡器排查提示，功能不变。** 认不到卡或提示不能写入时，先重启电脑、重新插读卡器；还不行，到「驱动」页点「恢复 USB 磁盘访问」再试；最后才考虑在相机里格式化卡。提示会显示在「2 准备存储卡」按钮上方。
+**0.9.14 修复自动驱动准备后，连接检查误报“机型或模式无法核实”。** 新装 WinUSB 时，`wdi-simple` 会把 Windows 设备描述从 `ILCE-7RM5` 改成「Sony A7R V」；连接检查却只认旧描述，于是把正确的 A7 R V 判成“机型或模式无法核实”。0.9.11–0.9.13 都可能遇到，换线、抠电池、切模式都没用。0.9.14 在仍严格核对 USB 产品字符串为 `ILCE-7RM5` 的前提下，接受本工具驱动写入的「Sony A7R V」描述；其他机型/标签仍拒绝。
 
-0.9.12 的写后超时修复、0.9.11 的 0336 服务接口、0.9.10 的认证读取、0.9.9 的 Pipe 容错、0.9.8 的 `driver_setup` 导入，以及 0.9.7 的旧任务和安装反馈修复全部继续包含。
+0.9.13 的读卡器排查提示、0.9.12 的写后超时误报修复、0.9.11 的 0336 服务接口、0.9.10 的认证读取、0.9.9 的 Pipe 容错、0.9.8 的 `driver_setup` 导入，以及 0.9.7 的旧任务/安装反馈修复全部继续包含。**没有改相机固件、WinUSB 安装命令、写卡或写入逻辑。**
 
-**从 0.9.12 换到 0.9.13，不用重刷相机，也不用重做首次准备。** 相机功能仍是 4.48；本次没有改相机固件、首次安装引擎、驱动逻辑或写卡逻辑。
+**从 0.9.11–0.9.13 换到 0.9.14，不用重刷相机，也不用重做首次准备。** 如果已经做完驱动准备，换 0.9.14 后直接重新点「只读检查相机连接」即可；如果还没做，按「自动准备驱动并测试连接」继续。
 
 | 你的情况 | 选择工具箱 |
 | --- | --- |
-| 想使用最新版（新增读卡器提示） | [0.9.13 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.13) |
+| 想使用最新修复（含驱动后识别） | [0.9.14 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.14) |
 | 想继续使用上一版，等新版稳定后再升级 | [0.9.6 R5 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.6) |
 | 已经在用 4.48，想沿用上一版简中界面 | [0.9.5](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.5) |
 | 想保留 4.44 的功能和原来的滤镜库 | [0.8.11 经典版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.8.11) |
 
 > [!IMPORTANT]
-> 0.9.13 为试用版。已收到机主与多位用户反馈驱动准备、备份和首次安装成功；不同 Windows/相机环境的长尾表现仍在收集。首次准备会写入机身，请先备份并保持供电稳定；一次只连接一台相机，检查后不要换机或换 USB 口。
+> 0.9.14 为试用版。已收到机主与多位用户反馈驱动准备、备份和首次安装成功；不同 Windows/相机环境的长尾表现仍在收集。首次准备会写入机身，请先备份并保持供电稳定；一次只连接一台相机，检查后不要换机或换 USB 口。
 
 ## 0.9.5 更新 · 4.48 功能包
 
@@ -102,9 +102,9 @@
 
 ## English
 
-[Download for Windows x64](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.13) · [Build from source](docs/build.md) · [Credits](#credits)
+[Download for Windows x64](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.14) · [Build from source](docs/build.md) · [Credits](#credits)
 
-**[0.9.13 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.13)**. It adds one simple card-reader troubleshooting hint on the card-preparation page: if the card is not seen or cannot be written, restart the PC and reconnect the reader; if that fails, open Drivers → Restore USB disk access and try again; format the card in the camera only as a last resort. It includes the 0.9.12 state-repeat timeout fix and all earlier driver, task and UI fixes. No camera firmware change: switching from 0.9.6 R5 or 0.9.7–0.9.12 needs no reflash or repeat setup. Back up before first-time setup and keep the camera powered throughout.
+**[0.9.14 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.14)**. It fixes "model or mode could not be verified" after automatic driver preparation: a fresh WinUSB install renames the Windows device description to "Sony A7R V", while the probe only accepted "ILCE-7RM5". 0.9.14 accepts the driver-assigned label only after the USB product string still verifies as ILCE-7RM5; other models/labels remain rejected. It includes the 0.9.13 reader hint, the 0.9.12 state-repeat timeout fix and all earlier driver, task and UI fixes. No camera firmware or driver-install command change. Switching from 0.9.11–0.9.13 needs no reflash or repeat setup; if driver preparation already passed, just run the read-only connection check again.
 
 Extract the full ZIP to a new folder and open `A7R5 Toolbox.exe`. The first-install component is included. If you already completed setup with an earlier Toolbox, skip it. You can edit filters and sounds offline with the camera disconnected.
 
