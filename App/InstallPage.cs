@@ -710,6 +710,7 @@ public sealed partial class MainWindow
             string source = Path.Combine(main.TextOf("folder"), "main_" + target, "BODYDATA.DAT");
             detail.Children.Add(Note(Lang.F("InstallPage.CardGuide.15", target)));
             var status = Note(Lang.Get("InstallPage.CardGuide.16"));
+            var readerTip = Note(Lang.Get("InstallPage.CardGuide.ReaderTip"));
             var actions = Stack();
             void ContinueOnCamera()
             {
@@ -790,7 +791,7 @@ public sealed partial class MainWindow
             }
             actions.Children.Add(Row(ActionButton(Lang.Get("InstallPage.CardGuide.44"), () => CheckCard(true), true),
                 ActionButton(Lang.Get("InstallPage.CardGuide.45"), () => CheckCard(false))));
-            next.Children.Add(Card(TitleText(Lang.Get("InstallPage.CardGuide.46")), status, actions));
+            next.Children.Add(Card(TitleText(Lang.Get("InstallPage.CardGuide.46")), readerTip, status, actions));
             if (main.TextOf("status") == "generated")
                 next.Children.Add(new Expander { Header = Lang.Get("InstallPage.CardGuide.47"), HorizontalAlignment = HorizontalAlignment.Stretch,
                     HorizontalContentAlignment = HorizontalAlignment.Stretch,

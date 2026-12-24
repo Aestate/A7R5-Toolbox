@@ -1,4 +1,4 @@
-# A7R5 Toolbox 0.9.12 使用指南
+# A7R5 Toolbox 0.9.13 使用指南
 
 [返回首页](../README.md) · [首次准备](#setup) · [生成固件](#firmware) · [旧版升级](#upgrade) · [滤镜](#filters) · [快门声音](#sounds)
 
