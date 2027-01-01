@@ -2,9 +2,12 @@
 """Focused checks for the narrow host-timeout proof helpers."""
 import hashlib
 import json
+import sys
+import types
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from engine_compat import host_resilience
 
@@ -119,6 +122,30 @@ class PairedTransitionChecks(unittest.TestCase):
     def test_ordinary_on_different_location_still_fails(self):
         with self.assertRaisesRegex(ValueError, "USB位置变化"):
             self.observe([self.ordinary("usb8:0109")])
+
+
+class BulkReadTimeoutChecks(unittest.TestCase):
+    def test_default_ceiling_is_30s_and_only_widens_the_8s_cap(self):
+        seen = []
+
+        class FakeDevice:
+            @staticmethod
+            def read(device, endpoint, size_or_buffer, timeout=None):
+                seen.append(timeout)
+                return b""
+
+        core = types.ModuleType("usb.core")
+        core.Device = FakeDevice
+        usb = types.ModuleType("usb")
+        usb.core = core
+        with patch.dict(sys.modules, {"usb": usb, "usb.core": core}):
+            original = FakeDevice.read
+            with host_resilience.longer_bulk_reads():
+                FakeDevice.read(None, 0, 1, timeout=8000)
+                FakeDevice.read(None, 0, 1, timeout=4000)
+            self.assertIs(FakeDevice.read, original)
+        self.assertEqual(seen, [30000, 4000])
+        self.assertEqual(host_resilience.BULK_READ_TIMEOUT_MS, 30000)
 
 
 if __name__ == "__main__":

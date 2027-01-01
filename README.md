@@ -4,26 +4,25 @@
   <p><strong>Sony A7R V 的 Windows 工作台 · 首次准备、固件生成、24 槽滤镜与自定义快门声</strong><br />
   Set up your Sony A7R V, build firmware, arrange 24 filter slots and edit shutter sounds.</p>
   <p>
-    <a href="https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15"><img src="docs/toolbox.svg" alt="Toolbox v0.9.15 试用版" /></a>
+    <a href="https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.16"><img src="docs/toolbox.svg" alt="Toolbox v0.9.16 试用版" /></a>
     <img src="docs/windows.svg" alt="Windows 10 / 11 x64" />
     <img src="docs/ui.svg" alt="WinUI 3" />
     <a href="LICENSE"><img src="docs/license.svg" alt="PolyForm Noncommercial 1.0.0" /></a>
   </p>
-  <p><a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.15/A7R5-Toolbox-0.9.15-Windows-x64-Portable.zip"><strong>下载 Windows 便携版 · Download ZIP</strong></a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.15/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases">历史版本</a></p>
+  <p><a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.16/A7R5-Toolbox-0.9.16-Windows-x64-Portable.zip"><strong>下载 Windows 便携版 · Download ZIP</strong></a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases/download/v0.9.16/SHA256SUMS.txt">SHA-256</a>　·　<a href="https://github.com/Aestate/A7R5-Toolbox/releases">历史版本</a></p>
   <p><a href="#start">快速上手</a>　·　<a href="docs/guide.md">使用指南</a>　·　<a href="#notes">研究笔记</a>　·　<a href="#credits">致谢</a>　·　<a href="#english">English</a></p>
 </div>
 
-## 0.9.15 试用版更新
+## 0.9.16 试用版更新
 
-**修复备份完成后退出服务时误报「USB 位置变化 / 恢复失败」的问题。**
+**0.9.16 把备份读取的等待上限从 20 秒放宽到 30 秒。** 有用户反馈备份读到一半 USB 超时，之前 20 秒没有响应就会停止。现在多等 10 秒，给偶发慢响应一次机会；如果 30 秒仍没有响应，仍会停止并提示，不会把未完成的备份当成成功。这是缓解尝试，不保证解决所有备份中途超时。
 
-- 备份、清理和退出服务都已完成时，不再因相机短暂切换模式而误判失败。
-- 包含 0.9.14 的自动驱动准备、三语界面、机型识别，以及 0.9.13 的读卡器提示等已有修复。
+0.9.15 的退出恢复误判修复、0.9.14 的自动驱动准备/三语界面/机型识别，以及 0.9.13 的读卡器提示等已有修复全部继续包含。
 
-[0.9.15 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)　·　[使用指南](https://github.com/Aestate/A7R5-Toolbox/blob/v0.9.15/docs/guide.md)
+[0.9.16 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.16)　·　[使用指南](https://github.com/Aestate/A7R5-Toolbox/blob/v0.9.16/docs/guide.md)
 
 > [!IMPORTANT]
-> 0.9.15 为试用版。首次准备会写入机身，请先备份并保持供电稳定；一次只连接一台相机，检查后不要换机或换 USB 口。日常更新只用 **4.48 功能包**，不要接着安装 4.50 备用包。
+> 0.9.16 为试用版。首次准备会写入机身，请先备份并保持供电稳定；一次只连接一台相机，检查后不要换机或换 USB 口。日常更新只用 **4.48 功能包**，不要接着安装 4.50 备用包。
 
 ## 0.9.5 更新 · 4.48 功能包
 
@@ -96,9 +95,9 @@
 
 ## English
 
-[Download for Windows x64](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15) · [Build from source](docs/build.md) · [Credits](#credits)
+[Download for Windows x64](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.16) · [Build from source](docs/build.md) · [Credits](#credits)
 
-**[0.9.15 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)**. It fixes a false "USB location changed / recovery failed" message after backup has completed on some USB 3 ports. It includes the 0.9.14 automatic driver setup, three-language UI and model recognition fixes, plus the 0.9.13 card-reader hint. Firmware 4.48 is unchanged from Toolbox 0.9.5. No reflash is needed if you already use 4.48.
+**[0.9.16 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.16)**. It raises the bounded wait for backup reads from 20 to 30 seconds, giving an occasionally slow camera a little more time. If there is still no response after 30 seconds, it stops and reports the task as incomplete; an unfinished backup is never treated as success. This is a mitigation attempt, not a guarantee for every mid-backup USB timeout. It includes the 0.9.15 recovery fix, the 0.9.14 automatic driver setup, three-language UI and model recognition fixes, plus the 0.9.13 card-reader hint. Firmware 4.48 is unchanged from Toolbox 0.9.5. No reflash is needed if you already use 4.48.
 
 Extract the full ZIP to a new folder and open `A7R5 Toolbox.exe`. The first-install component is included. If you already completed setup with an earlier Toolbox, skip it. You can edit filters and sounds offline with the camera disconnected.
 

@@ -17,9 +17,11 @@ from pathlib import Path
 # The upstream session caps a single bulk read at 8000 ms.  The first real
 # stock-4.00 install returned DONE / native readback success on the camera, but
 # the following host read waited exactly 8.005 s without a response header.
-# Use a bounded 20 s ceiling for those reads; the session still has its own
-# overall deadline and every state/allowlist check is unchanged.
-BULK_READ_TIMEOUT_MS = 20000
+# One real backup then stopped at the former 20 s ceiling (no response to the
+# next chunk); give a slow camera a little more bounded time.  The session
+# still has its own overall deadline and every state/allowlist check is
+# unchanged.  This is only a mitigation, not a guarantee for a stalled link.
+BULK_READ_TIMEOUT_MS = 30000
 
 
 def is_usb_timeout(error):
