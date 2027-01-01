@@ -321,7 +321,7 @@ def run(request, job, *, session_module=None, host_module=host):
                      preload_name=preload_name,preload_state=report.get('preload_state','content'))
     def observe_recovery():
         try:
-            proof = host_module.observe(before, lambda label, timeout=5:host_module.snapshot(job, label, timeout, before['location_id']))
+            proof = host_resilience.observe_with_paired_transition(host_module, before, job)
             save(job/'host-recovery.json', proof);value['USB_recovered'] = proof['recovered']
         except Exception as error:
             value['recovery_error'] = str(error)

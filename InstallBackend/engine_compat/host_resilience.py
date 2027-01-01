@@ -7,8 +7,11 @@ timeout exception used by the two post-terminal fallback paths.
 """
 import contextlib
 import hashlib
+import json
 import os
 import time
+from collections import Counter
+from pathlib import Path
 
 
 # The upstream session caps a single bulk read at 8000 ms.  The first real
@@ -52,6 +55,59 @@ def state_repeat_timeout_allowed(report, candidate_sha, expected_candidate, *,
     return (not force and not sector_readback and expected_preload_absent
             and is_usb_timeout(error)
             and native_write_proof(report, candidate_sha, expected_candidate))
+
+
+def observe_with_paired_transition(host_module, before, job, seconds=45, interval=2,
+                                   *, clock=time.monotonic, sleep=time.sleep):
+    """Wait for baseline ordinary MSC while tolerating the 096F paired port.
+
+    On some Windows USB 3 ports the ordinary/service identity (0E0A/0336)
+    is reported on port 24, while the short-lived transition identity 096F is
+    reported on its paired port 9. They are the same physical socket. Only
+    the transition kind may use a different location during recovery; the
+    final ordinary device must still match the baseline location, media and
+    drivers. This mirrors host.observe() but does not abort the whole wait on
+    that documented paired-port transition.
+    """
+    media = Counter(tuple(row) for row in before["media"])
+    drivers = set(before["drivers"])
+    if not drivers:
+        raise ValueError("缺少当前驱动基线")
+    baseline = before.get("location_id")
+    begin = clock()
+    stable = 0
+    proof = dict(recovered=False, observations=[], camera_protocol_requests=0)
+    for number in range(32):
+        left = seconds - (clock() - begin)
+        if left <= 0:
+            break
+        label = "host-" + str(number)
+        try:
+            value = host_module.snapshot(job, label, min(5, left), baseline)
+        except ValueError as error:
+            if "USB位置变化" not in str(error):
+                raise
+            snapshot = json.loads((Path(job) / (label + ".json")).read_text(encoding="utf-8"))
+            if snapshot.get("kind") != "transition":
+                raise
+            value = snapshot
+        if value.get("kind") == "transition" and value.get("location_id") != baseline:
+            stable = 0
+        elif value.get("location_id") not in (None, baseline):
+            raise ValueError("恢复位置不符")
+        elif value["kind"] == "ordinary":
+            now_media = Counter(tuple(row) for row in value["media"])
+            now_drivers = set(value["drivers"])
+            if now_media - media or now_drivers - drivers:
+                raise ValueError("出现基线之外的媒体或驱动")
+            stable = stable + 1 if now_media == media and now_drivers == drivers else 0
+        else:
+            stable = 0
+        proof["observations"].append(value)
+        if stable >= 2:
+            return dict(proof, recovered=True)
+        sleep(min(interval, max(0, seconds - (clock() - begin))))
+    return proof
 
 
 def replace_with_retry(source, target, *, attempts=8, delay=0.2):

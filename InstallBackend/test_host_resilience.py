@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Focused checks for the narrow host-timeout proof helpers."""
 import hashlib
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from engine_compat import host_resilience
 
@@ -49,6 +52,73 @@ class HostResilienceChecks(unittest.TestCase):
         broken["native_reopened_readback_verified"] = False
         self.assertFalse(host_resilience.state_repeat_timeout_allowed(
             broken, self.sha, self.candidate, error=USBTimeoutError(), **self.options))
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.now += seconds
+
+
+class FakeHost:
+    def __init__(self, snapshots):
+        self.snapshots = snapshots
+        self.index = 0
+        self.calls = []
+
+    def snapshot(self, job, label, timeout=5, location=None):
+        value = dict(self.snapshots[min(self.index, len(self.snapshots) - 1)])
+        self.index += 1
+        self.calls.append((label, timeout, location))
+        (Path(job) / (label + ".json")).write_text(json.dumps(value), encoding="utf-8")
+        if value.get("kind") != "absent" and value.get("location_id") != location:
+            raise ValueError("本次检查期间USB位置变化，请重新发起检查")
+        return value
+
+
+class PairedTransitionChecks(unittest.TestCase):
+    def setUp(self):
+        self.before = dict(location_id="usb8:0117", media=[], drivers=["WinUSB"])
+        self.clock = FakeClock()
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    @staticmethod
+    def ordinary(location="usb8:0117"):
+        return dict(kind="ordinary", location_id=location, media=[], drivers=["WinUSB"],
+                    pid=0x0E0A, present=True)
+
+    @staticmethod
+    def transition(location="usb8:0109"):
+        return dict(kind="transition", location_id=location, media=[], drivers=[],
+                    pid=0x096F, present=True)
+
+    def observe(self, snapshots, seconds=30):
+        host = FakeHost(snapshots)
+        return host, host_resilience.observe_with_paired_transition(
+            host, self.before, self.tmp.name, seconds=seconds, interval=1,
+            clock=self.clock, sleep=self.clock.sleep)
+
+    def test_paired_transition_does_not_abort_recovery(self):
+        host, proof = self.observe([self.transition(), self.transition(),
+                                    self.ordinary(), self.ordinary()])
+        self.assertTrue(proof["recovered"])
+        self.assertEqual([item["location_id"] for item in proof["observations"]],
+                         ["usb8:0109", "usb8:0109", "usb8:0117", "usb8:0117"])
+        self.assertTrue(all(call[2] == self.before["location_id"] for call in host.calls))
+
+    def test_transition_alone_is_not_recovery(self):
+        _, proof = self.observe([self.transition(), self.transition()], seconds=2)
+        self.assertFalse(proof["recovered"])
+
+    def test_ordinary_on_different_location_still_fails(self):
+        with self.assertRaisesRegex(ValueError, "USB位置变化"):
+            self.observe([self.ordinary("usb8:0109")])
 
 
 if __name__ == "__main__":
