@@ -15,24 +15,16 @@
 
 ## 0.9.15 试用版更新
 
-**0.9.15 修复退出服务模式后误判“USB位置变化/恢复失败”。** 部分 USB 3 口上，普通/服务身份（0E0A/0336）在端口 24，退出服务时的过渡身份（096F）短暂出现在同一物理接口的配对端口 9。旧恢复检查一看到 `location_id` 不同就报“本次检查期间USB位置变化”，不再等待普通口恢复；即使备份、清理和 STOP 已完成，也会被判失败。0.9.15 只允许 096F 过渡身份使用配对端口；最终普通 0E0A 仍必须回到原端口，媒体/驱动基线也必须一致。
+**修复备份完成后退出服务时误报「USB 位置变化 / 恢复失败」的问题。**
 
-0.9.14 的驱动准备后机型识别、0.9.13 的读卡器提示、0.9.12 的写后超时误报修复、0.9.11 的 0336 服务接口、0.9.10 的认证读取、0.9.9 的 Pipe 容错、0.9.8 的 `driver_setup` 导入和 0.9.7 的旧任务/安装反馈修复全部继续包含。**没有改相机固件、WinUSB 安装命令、写卡或写入逻辑。**
+- 备份、清理和退出服务都已完成时，不再因相机短暂切换模式而误判失败。
+- 备份读到一半 USB 超时仍会停止，不会被当成成功。
+- 包含 0.9.14 的自动驱动准备、三语界面、机型识别，以及 0.9.13 的读卡器提示等已有修复。
 
-**从 0.9.12–0.9.14 换到 0.9.15，不用重刷相机，也不用重做首次准备。** 如果上一次备份/清理/首次准备已经完成、只是退出恢复检查判失败，换 0.9.15 后按「恢复引导」确认相机正常即可；不要重复写入。
-
-> [!NOTE]
-> 0.9.15 只修退出服务模式的配对端口恢复。若备份在**读取中途**（如 `native-output`、分区块）出现 `USBTimeoutError`，那属于传输中断，仍需 `backup/session-result.json` 判断链路/相机端问题，不能当备份成功。
-
-| 你的情况 | 选择工具箱 |
-| --- | --- |
-| 想使用最新修复（含配对端口恢复等待） | [0.9.15 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15) |
-| 想继续使用上一版，等新版稳定后再升级 | [0.9.6 R5 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.6) |
-| 已经在用 4.48，想沿用上一版简中界面 | [0.9.5](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.5) |
-| 想保留 4.44 的功能和原来的滤镜库 | [0.8.11 经典版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.8.11) |
+[0.9.15 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)　·　[使用指南](https://github.com/Aestate/A7R5-Toolbox/blob/v0.9.15/docs/guide.md)
 
 > [!IMPORTANT]
-> 0.9.15 为试用版。已收到机主与多位用户反馈驱动准备、备份和首次安装成功；不同 Windows/相机环境的长尾表现仍在收集。首次准备会写入机身，请先备份并保持供电稳定；一次只连接一台相机，检查后不要换机或换 USB 口。
+> 0.9.15 为试用版。首次准备会写入机身，请先备份并保持供电稳定；一次只连接一台相机，检查后不要换机或换 USB 口。日常更新只用 **4.48 功能包**，不要接着安装 4.50 备用包。
 
 ## 0.9.5 更新 · 4.48 功能包
 
@@ -107,7 +99,7 @@
 
 [Download for Windows x64](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15) · [Build from source](docs/build.md) · [Credits](#credits)
 
-**[0.9.15 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)**. It fixes recovery after the service exit on USB 3 ports where the ordinary/service identity (0E0A/0336) is on port 24 and the short-lived transition identity 096F appears on its paired port 9 of the same physical socket. The old check aborted with "USB location changed" before ordinary MSC returned. 0.9.15 allows only the 096F transition identity to differ; the final ordinary 0E0A must still match the baseline port, media and drivers. It includes the 0.9.14 model recognition fix and all earlier driver, task and UI fixes. No camera firmware, WinUSB install command, card-write or write logic change. A backup timeout in the middle of a transfer (for example native-output) is not fixed by this and still needs its session log to distinguish USB/camera-side stall from our transfer layer.
+**[0.9.15 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)**. It fixes a false "USB location changed / recovery failed" message after backup has completed on some USB 3 ports. A USB timeout in the middle of a backup still stops and is not treated as success. It includes the 0.9.14 automatic driver setup, three-language UI and model recognition fixes, plus the 0.9.13 card-reader hint. Firmware 4.48 is unchanged from Toolbox 0.9.5. No reflash is needed if you already use 4.48.
 
 Extract the full ZIP to a new folder and open `A7R5 Toolbox.exe`. The first-install component is included. If you already completed setup with an earlier Toolbox, skip it. You can edit filters and sounds offline with the camera disconnected.
 
