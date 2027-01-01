@@ -18,7 +18,6 @@
 **修复备份完成后退出服务时误报「USB 位置变化 / 恢复失败」的问题。**
 
 - 备份、清理和退出服务都已完成时，不再因相机短暂切换模式而误判失败。
-- 备份读到一半 USB 超时仍会停止，不会被当成成功。
 - 包含 0.9.14 的自动驱动准备、三语界面、机型识别，以及 0.9.13 的读卡器提示等已有修复。
 
 [0.9.15 试用版](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)　·　[使用指南](https://github.com/Aestate/A7R5-Toolbox/blob/v0.9.15/docs/guide.md)
@@ -99,7 +98,7 @@
 
 [Download for Windows x64](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15) · [Build from source](docs/build.md) · [Credits](#credits)
 
-**[0.9.15 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)**. It fixes a false "USB location changed / recovery failed" message after backup has completed on some USB 3 ports. A USB timeout in the middle of a backup still stops and is not treated as success. It includes the 0.9.14 automatic driver setup, three-language UI and model recognition fixes, plus the 0.9.13 card-reader hint. Firmware 4.48 is unchanged from Toolbox 0.9.5. No reflash is needed if you already use 4.48.
+**[0.9.15 is a trial release](https://github.com/Aestate/A7R5-Toolbox/releases/tag/v0.9.15)**. It fixes a false "USB location changed / recovery failed" message after backup has completed on some USB 3 ports. It includes the 0.9.14 automatic driver setup, three-language UI and model recognition fixes, plus the 0.9.13 card-reader hint. Firmware 4.48 is unchanged from Toolbox 0.9.5. No reflash is needed if you already use 4.48.
 
 Extract the full ZIP to a new folder and open `A7R5 Toolbox.exe`. The first-install component is included. If you already completed setup with an earlier Toolbox, skip it. You can edit filters and sounds offline with the camera disconnected.
 
